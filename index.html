@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Familia de Títulos — Tu Nombre Aquí</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --c1: #ff6b6b;
+      --c2: #ffa94d;
+      --c3: #ffd43b;
+      --c4: #69db7c;
+      --c5: #4dabf7;
+      --c6: #cc5de8;
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --text: #f0f0ff;
+      --muted: #8888aa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── FONDO ANIMADO ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, #ff6b6b22 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, #4dabf722 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 30%, #cc5de822 0%, transparent 45%);
+      z-index: 0;
+      pointer-events: none;
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse {
+      from { opacity: 0.6; }
+      to   { opacity: 1;   }
+    }
+
+    /* ── ESTRELLAS / PARTÍCULAS ── */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50%       { opacity: 0.7; transform: scale(1); }
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 64px;
+      animation: fadeDown 0.8s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #ffffff0d;
+      border: 1px solid #ffffff18;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* ── TARJETAS ── */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px 36px;
+      border: 1px solid #ffffff0d;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.6s ease both;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px #00000055;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: 20px 20px 0 0;
+      background: var(--accent);
+    }
+    .card::after {
+      content: var(--badge);
+      position: absolute;
+      top: 18px; right: 24px;
+      font-family: 'Boogaloo', cursive;
+      font-size: 3rem;
+      opacity: 0.08;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .card:nth-child(1) { --accent: var(--c1); --delay: 0.1s; --badge: "H1"; }
+    .card:nth-child(2) { --accent: var(--c2); --delay: 0.2s; --badge: "H2"; }
+    .card:nth-child(3) { --accent: var(--c3); --delay: 0.3s; --badge: "H3"; }
+    .card:nth-child(4) { --accent: var(--c4); --delay: 0.4s; --badge: "H4"; }
+    .card:nth-child(5) { --accent: var(--c5); --delay: 0.5s; --badge: "H5"; }
+    .card:nth-child(6) { --accent: var(--c6); --delay: 0.6s; --badge: "H6"; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card { animation-delay: var(--delay); }
+
+    /* ── META INFO ── */
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .use-case {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ── HEADINGS ── */
+    h1 {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--c1);
+      text-shadow: 0 0 30px color-mix(in srgb, var(--c1) 40%, transparent);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    h2 {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      color: var(--c2);
+      text-shadow: 0 0 24px color-mix(in srgb, var(--c2) 35%, transparent);
+      margin-bottom: 8px;
+    }
+    h3 {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      color: var(--c3);
+      text-shadow: 0 0 20px color-mix(in srgb, var(--c3) 30%, transparent);
+      margin-bottom: 8px;
+    }
+    h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      color: var(--c4);
+      margin-bottom: 8px;
+    }
+    h5 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c5);
+      margin-bottom: 8px;
+    }
+    h6 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--c6);
+      margin-bottom: 8px;
+    }
+
+    /* ── DESCRIPCIÓN ── */
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    /* ── BARRA DE TAMAÑO VISUAL ── */
+    .size-bar {
+      margin-top: 18px;
+      height: 6px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--accent) 30%, transparent);
+      overflow: hidden;
+    }
+    .size-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: barGrow 1.2s ease both;
+      animation-delay: var(--delay);
+      width: var(--width);
+    }
+    @keyframes barGrow {
+      from { width: 0; }
+      to   { width: var(--width); }
+    }
+    .card:nth-child(1) .size-fill { --width: 100%; }
+    .card:nth-child(2) .size-fill { --width: 82%;  }
+    .card:nth-child(3) .size-fill { --width: 67%;  }
+    .card:nth-child(4) .size-fill { --width: 53%;  }
+    .card:nth-child(5) .size-fill { --width: 40%;  }
+    .card:nth-child(6) .size-fill { --width: 28%;  }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 24px 48px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--c1); }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 480px) {
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Estrellas de fondo -->
+  <div class="stars" id="stars"></div>
+
+  <main>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-label">✦ HTML Semántico ✦</div>
+      <div class="hero-title">Tu Nombre</div>
+      <p class="hero-sub">Explorando la familia completa de títulos HTML — de <strong>h1</strong> a <strong>h6</strong></p>
+    </header>
+
+    <!-- TARJETAS -->
+    <div class="cards">
+
+      <!-- H1 -->
+      <div class="card">
+        <div class="card-meta">
+          <span class="tag">⬤ H1</span>
+          <span class="use-case">Título principal de la página</span>
+        </div>
+        <h1>Tu Nombre</h1>
+        <p class="card-desc">
+          El <code>&lt;h1&gt;</code> es el título más importante. Solo debe haber uno por página.
+          Es lo primero que los motores de búsqueda y lectores de pantalla identifican.
+        </p>
+        <div class="size-bar"><div class="size-fill"></div></div>
+      </div>
+
+      <!-- H2 -->
+      <div class="card">
+        <div class="card-meta">
+          <span class="tag">⬤ H2</span>
+          <span class="use-case">Secciones principales</span>
+        </div>
+        <h2>Tu Nombre — Desarrollador</h2>
+        <p class="card-desc">
+          El <code>&lt;h2&gt;</code> divide el contenido en secciones grandes. Piensa en los capítulos de un libro.
+        </p>
+        <div class="size-bar"><div class="size-fill"></div></div>
+      </div>
+
+      <!-- H3 -->
+      <div class="card">
+        <div class="card-meta">
+          <span class="tag">⬤ H3</span>
+          <span class="use-case">Subsecciones</span>
+        </div>
+        <h3>Habilidades de Tu Nombre</h3>
+        <p class="card-desc">
+          El <code>&lt;h3&gt;</code> organiza subsecciones dentro de un <code>&lt;h2&gt;</code>.
+          Ideal para agrupar temas relacionados dentro de un capítulo.
+        </p>
+        <div class="size-bar"><div class="size-fill"></div></div>
+      </div>
+
+      <!-- H4 -->
+      <div class="card">
+        <div class="card-meta">
+          <span class="tag">⬤ H4</span>
+          <span class="use-case">Detalles específicos</span>
+        </div>
+        <h4>Proyecto destacado de Tu Nombre</h4>
+        <p class="card-desc">
+          El <code>&lt;h4&gt;</code> va un nivel más profundo. Perfecto para detallar elementos dentro de una subsección.
+        </p>
+        <div class="size-bar"><div class="size-fill"></div></div>
+      </div>
+
+      <!-- H5 -->
+      <div class="card">
+        <div class="card-meta">
+          <span class="tag">⬤ H5</span>
+          <span class="use-case">Etiquetas o categorías menores</span>
+        </div>
+        <h5>Nota del autor: Tu Nombre</h5>
+        <p class="card-desc">
+          El <code>&lt;h5&gt;</code> se usa para notas, aclaraciones o etiquetas secundarias dentro de un bloque de contenido.
+        </p>
+        <div class="size-bar"><div class="size-fill"></div></div>
+      </div>
+
+      <!-- H6 -->
+      <div class="card">
+        <div class="card-meta">
+          <span class="tag">⬤ H6</span>
+          <span class="use-case">El más pequeño de la familia</span>
+        </div>
+        <h6>© Tu Nombre — Todos los derechos reservados</h6>
+        <p class="card-desc">
+          El <code>&lt;h6&gt;</code> es el título más pequeño. Úsalo con moderación: por ejemplo,
+          en avisos legales, pies de figura o metadatos visuales.
+        </p>
+        <div class="size-bar"><div class="size-fill"></div></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    Hecho con ❤️ por <span>Tu Nombre</span> · HTML semántico de <span>h1</span> a <span>h6</span>
+  </footer>
+
+  <script>
+    // Generar estrellas aleatorias
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.classList.add('star');
+      const size = Math.random() * 2.5 + 1;
+      s.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        --dur: ${(Math.random() * 4 + 2).toFixed(1)}s;
+        --delay: ${(Math.random() * 6).toFixed(1)}s;
+      `;
+      container.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>
